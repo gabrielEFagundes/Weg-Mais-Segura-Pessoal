@@ -1,0 +1,17 @@
+*{
+    margin: 1rem;
+}
+
+body{
+    background-color: #282630;
+    color: #fff;
+}
+
+img{
+    max-width: 100%;
+}
+
+a{
+    color: #fff;
+    text-decoration: none;
+}
