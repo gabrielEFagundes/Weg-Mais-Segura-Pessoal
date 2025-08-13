@@ -10,21 +10,26 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <div class="m-5">
+    <div class="m-5 d-flex justify-content-center flex-column">
         <h1 class="text-center">Formulário de Dispositivo</h1>
         <div class="d-flex justify-content-center">
-            <form th:action="@{/form/salvar}" th:object="${dispositivo}" method="post" class="bg-dark bg-opacity-10 border border-light">
-                <label for="nome" class="form-label">Nome do dispositivo: </label>
-                <input type="text" th:field="*{nome}" id="nome" class="form-control">
-                <br>
-                <label for="ativo" class="form-label">Está ativado?</label>
-                <input type="checkbox" th:field="*{ativo}" id="ativo" class="form-control">
+            <form th:action="@{/form/salvar}" th:object="${dispositivo}" method="post" class="bg-dark bg-opacity-10 border border-light d-flex flex-column p-3">
+                <div>
+                    <label for="nome" class="form-label">Nome do dispositivo: </label>
+                    <input type="text" th:field="*{nome}" id="nome" class="form-control">
+                </div>
+                <div class="d-flex align-items-baseline justify-content-center">
+                    <input type="checkbox" th:field="*{ativo}" id="ativo" class="form-check-input">
+                    <label for="ativo" class="form-check-label">Está ativado?</label>
+                </div>
                 <br>
                 <button type="submit" class="btn btn-primary">Adicionar dispositivo</button>
             </form>
+        </div>
+        <div class="d-flex justify-content-center">
             <a href="/home" class="btn btn-light text-center">Retornar ao Início</a>
         </div>
-        <!-- TODO: Arrumar erros aqui -->
+        <!-- TODO: Fazer o banco de dados e uma forma de salvar. -->
     </div>
 
     <script
