@@ -14,14 +14,8 @@ public class GerenciadorController {
     private GerenciadorDispositivos gerenciadorDispositivos;
 
     @GetMapping
-    public String dispositivoPost(
-            @RequestParam(value = "nome", defaultValue = "nenhum") String nome,
-            @RequestParam(value = "ativo", defaultValue = "false") boolean ativo,
-            Model model
-    ){
-        gerenciadorDispositivos.conectar(nome, ativo);
-
-        return gerenciadorDispositivos.dispositivoConectado(model);
+    public String dispositivoPost(Model model){
+        return "gerenciador";
     }
 
 }

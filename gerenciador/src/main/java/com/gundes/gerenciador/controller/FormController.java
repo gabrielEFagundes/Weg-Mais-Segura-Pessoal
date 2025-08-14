@@ -1,24 +1,37 @@
 package com.gundes.gerenciador.controller;
 
 import com.gundes.gerenciador.domain.Dispositivo;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.gundes.gerenciador.repository.DispositivoRepository;
+import com.gundes.gerenciador.service.GerenciadorDispositivos;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/gerenciador/form")
+@AllArgsConstructor
+@RequestMapping("/gerenciador")
 public class FormController {
 
-    @Autowired
     private Dispositivo dispositivo;
+    private DispositivoRepository dispositivoRepository;
 
-    @GetMapping
-    public String formDispositivo(Model model){
+    private GerenciadorDispositivos gerenciadorDispositivos;
+
+    @GetMapping("/form")
+    public String listaDispositivo(Model model){
         model.addAttribute("dispositivo", new Dispositivo());
+        // TODO: Resolver bug aqui
 
         return "form-dispositivo";
+    }
+
+    @PostMapping("/submit")
+    public String addDispositivo(Dispositivo dispositivo){
+        dispositivoRepository.save(dispositivo);
+        return "index";
     }
 
 }
