@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @AllArgsConstructor
-@RequestMapping("/gerenciador")
+@RequestMapping
 public class FormController {
 
     private Dispositivo dispositivo;
@@ -21,9 +21,8 @@ public class FormController {
     private GerenciadorDispositivos gerenciadorDispositivos;
 
     @GetMapping("/form")
-    public String listaDispositivo(Model model){
+    public String formularioDispositivo(Model model){
         model.addAttribute("dispositivo", new Dispositivo());
-        // TODO: Resolver bug aqui
 
         return "form-dispositivo";
     }
@@ -32,6 +31,14 @@ public class FormController {
     public String addDispositivo(Dispositivo dispositivo){
         dispositivoRepository.save(dispositivo);
         return "index";
+    }
+
+    // Listar
+    @GetMapping("/connected-devices")
+    public String listaDispositivos(Model model){
+        model.addAttribute("dispositivos", gerenciadorDispositivos.listarDispositivos());
+
+        return "lista-dispositivo";
     }
 
 }

@@ -18,10 +18,10 @@
                         <a href="/home">Home</a>
                     </button>
                     <button class="btn btn-danger">
-                        <a href="/gerenciador">Gerenciar Dispositivos</a>
+                        <a href="/connected-devices">Gerenciar Dispositivos</a>
                     </button>
                     <button class="btn btn-dark">
-                        <a href="/gerenciador/form">Adicionar Dispositivo</a>
+                        <a href="/form">Adicionar Dispositivo</a>
                     </button>
                 </div>
             </div>
@@ -30,7 +30,28 @@
     <main>
         <h1 class="text-center mt-5">Bem-vindo ao gerenciador.</h1>
         <div class="border bg-dark bg-opacity-50 text-center m-5">
-            <a href="/gerenciador" class="btn btn-primary">Ver e Gerenciar Dispositivos</a>
+            <a href="/connected-devices" class="btn btn-primary">Ver e Gerenciar Dispositivos</a>
+        </div>
+        <div class="border text-center m-5">
+            <h2 class="mt-5">Logs de Atualizações</h2>
+            <!-- TODO: Pegar os logs da tabela do banco de dados e colocar aqui -->
+            <div th:each="log : ${logs}" class="d-flex justify-content-center m-5 flex-row-reverse">
+                <ol class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-start wx-fixed">
+                        <div class="my-2 me-auto d-flex flex-column align-items-start">
+                            <h3 th:text="${log.versao}" class="fw-bold mt-3 text-start">Versão</h3>
+                            <p th:text="${log.descricao}" class="text-start">Descrição</p>
+                        </div>
+                    <span th:text="${log.dataRelease}" class="badge text-bg-primary rounded-pill">Release</span>
+                    </li>
+                </ol>
+            </div>
+            <hr>
+            <p>
+                Olá do Dev!
+                <br>
+                Essa é a minha primeira aplicação utilizando o Spring Framework, espero que goste!
+            </p>
         </div>
     </main>
     

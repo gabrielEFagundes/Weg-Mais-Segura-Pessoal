@@ -13,7 +13,7 @@
     <div class="m-5 d-flex justify-content-center flex-column">
         <h1 class="text-center">Formulário de Dispositivo</h1>
         <div class="d-flex justify-content-center">
-            <form th:action="@{/gerenciador/submit}" th:object="${dispositivo}" method="post" class="bg-dark bg-opacity-10 border border-light d-flex flex-column p-3">
+            <form th:action="@{/submit}" th:object="${dispositivo}" method="post" class="bg-dark bg-opacity-10 border border-light d-flex flex-column p-3">
                 <input type="hidden" th:field="*{id}">
                 <div>
                     <label for="nome" class="form-label">Nome do dispositivo: </label>
