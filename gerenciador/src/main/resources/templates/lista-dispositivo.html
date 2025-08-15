@@ -24,9 +24,12 @@
             </thead>
             <tbody>
             <tr th:each="dispositivo, iterStat : ${dispositivos}">
-                <td><span th:text="${iterStat.count}">ID</span></td>
-                <td><span th:text="${dispositivo.nome}">Dispositivo Conectado</span></td>
-                <td><span th:if="${dispositivo.ativo}">Ativado</span><span th:unless="${dispositivo.ativo}">Desativado</span></td>
+                <td><span th:text="${iterStat.count}" class="d-flex justify-content-center align-items-center">ID</span></td>
+                <td><span th:text="${dispositivo.nome}" class="d-flex justify-content-center align-items-center">Dispositivo Conectado</span></td>
+                <td>
+                    <span th:if="${dispositivo.ativo}" class="badge text-bg-success fw-bold rounded-pill">Ativado</span>
+                    <span th:unless="${dispositivo.ativo}" class="badge text-bg-danger fw-bold rounded-pill">Desativado</span>
+                </td>
             </tr>
             </tbody>
         </table>
