@@ -8,21 +8,12 @@ Esse projeto é muito especial, pois marca minha primeira experiência desenvolv
 O Weg Mais Segura Pessoal foi pensado para ajudar na gestão de segurança pessoal, trazendo recursos modernos, robustez e muita alegria no desenvolvimento!  
 Aqui você vai encontrar uma aplicação feita com carinho, energia positiva e muita vontade de aprender e crescer! 💪✨
 
-## Funcionalidades
-
-- Cadastro e gerenciamento de usuários 👤
-- Registro de ocorrências e alertas de segurança 🚨
-- Dashboard para visualização dos dados 📊
-- Autenticação e autorização seguras 🔒
-- API RESTful documentada para integração fácil 🔗
-
 ## Tecnologias Utilizadas
 
 - [Spring Boot](https://spring.io/projects/spring-boot) 🌱
 - Java ☕
 - Maven 🧩
-- Banco de dados (escolhido conforme ambiente) 🗄️
-- Swagger para documentação 📚
+- Banco de dados MySQL
 
 ## Como Rodar o Projeto
 
@@ -64,3 +55,8 @@ Este projeto está sob a licença MIT.
 
 **Obrigado por visitar!**  
 Vamos juntos construir aplicações seguras, inovadoras e cheias de alegria! 🚀🌈
+
+> [!WARNING]
+> Esse projeto também chegou ao fim, à mais de 1 mês, na verdade, haha!
+>
+> Eu adorei fazer esse projeto, pois foi a primeira vez que fiz algo com Spring, e eu adorei!
